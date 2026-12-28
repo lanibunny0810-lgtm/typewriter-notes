@@ -137,7 +137,8 @@ header.bar0{padding-top:calc(6px + env(safe-area-inset-top))}.pane{padding-top:c
 <h3>Night lamp</h3><div class="seg" data-k="night"></div><label class="r">Warmth<input id="r-warm" type="range" min="0" max="100"></label><label class="r">Brightness<input id="r-glow" type="range" min="20" max="100"></label><label class="r">Beam<input id="r-beam" type="range" min="25" max="100"></label>
 <h3><label for="mono">Embossed initials</label></h3><input id="mono" maxlength="3" autocomplete="off" placeholder="Up to 3 letters">
 <h3>Warm messages on Home</h3><div class="seg" data-k="hello"></div>
-<h3>Sound</h3><div class="seg" data-k="sound"></div>
+<h3>Sound</h3><div class="seg" data-k="sound"></div><p class="hint" style="margin-top:10px">“Even on silent” plays when your phone is muted, and it may pause your music.</p>
+<h3>Vibration</h3><div class="seg" data-k="buzz"></div>
 <h3>Back up</h3><p class="hint">Your notes live only on this device. Save a backup file now and then, or use one to move your notes to another device.</p><div class="seg"><button class="btn" id="backup">Save a backup</button><button class="btn" id="restore">Open a backup</button></div><input type="file" id="bfile" accept=".json,application/json" hidden>
 </section>
 <nav id="dock" aria-label="Main"><button class="tab" id="home"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M3 13h24v11H3zM6 13V7h18v6M9 7V3h12v4M11 10h8" /></svg>Home</button><button class="tab" id="aa"><svg viewBox="0 0 30 26" aria-hidden="true"><circle cx="15" cy="13" r="8.5"/><path d="M15 13l4-4M15 1v1M15 24v1M3 13h1M26 13h1"/></svg>Studio</button><button id="add" aria-label="New note" title="New note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></button></nav>
@@ -149,9 +150,9 @@ const iso=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,
 const day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const nice=s=>day(s).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});
 const INKS=[['Black','#241a20'],['Blue','#1f3f9e'],['Red','#b3151a'],['Violet','#5b2a8c']],PAPERS=[['Recycled','#e9e9e4'],['Ivory','#efe6cf'],['Pink','#f1dadd'],['Sky','#d9e4ea'],['Kraft','#d6bd97']],FLOWERS={Red:['#c93038','#8d1a22','#3d1210'],Pink:['#eb9db1','#cf6f88','#b5803a'],Yellow:['#f0c23c','#cf9820','#6b4312'],Blue:['#6f94cf','#4469a8','#f0d060'],White:['#fbf8f0','#cfc8b8','#dba52e']};
-const SEG={hello:[[true,'On'],[false,'Off']],view:[['paper','Roller and hammer'],['machine','Whole typewriter']],carriage:[['real','Moves like a real one'],['gentle','Moves a little']],keys:[['type','Typewriter keys'],['phone','Phone keyboard']],fix:[['cross','Cross out'],['erase','Erase']],bend:[['curved','Curved'],['flat','Flat']],wear:[['fresh','Fresh'],['seasoned','Seasoned'],['worn','Worn'],['clean','Clean']],face:[['Special Elite','Elite'],['Courier Prime','Courier'],['Cutive Mono','Cutive']],night:[[false,'Off'],[true,'On']],sound:[[true,'On'],[false,'Off']]};
+const SEG={hello:[[true,'On'],[false,'Off']],view:[['paper','Roller and hammer'],['machine','Whole typewriter']],carriage:[['real','Moves like a real one'],['gentle','Moves a little']],keys:[['type','Typewriter keys'],['phone','Phone keyboard']],fix:[['cross','Cross out'],['erase','Erase']],bend:[['curved','Curved'],['flat','Flat']],wear:[['fresh','Fresh'],['seasoned','Seasoned'],['worn','Worn'],['clean','Clean']],face:[['Special Elite','Elite'],['Courier Prime','Courier'],['Cutive Mono','Cutive']],night:[[false,'Off'],[true,'On']],sound:[[true,'On'],['loud','Even on silent'],[false,'Off']],buzz:[[true,'On'],[false,'Off']]};
 const calm=matchMedia('(prefers-reduced-motion:reduce)'),touchy=matchMedia('(pointer:coarse)'),dusk=matchMedia('(prefers-color-scheme:dark)');
-const old=ls.get('tw-options',{}),opt={hello:true,view:'machine',carriage:'real',keys:'type',sound:true,ink:0,fix:'cross',bend:'curved',wear:'seasoned',face:'Special Elite',paper:0,dark:92,size:19,margin:12,warm:55,glow:85,beam:60,mono:'',night:null,...old};
+const old=ls.get('tw-options',{}),opt={hello:true,view:'machine',carriage:'real',keys:'type',sound:true,buzz:true,ink:0,fix:'cross',bend:'curved',wear:'seasoned',face:'Special Elite',paper:0,dark:92,size:19,margin:12,warm:55,glow:85,beam:60,mono:'',night:null,...old};
 if(opt.look!==5)Object.assign(opt,{look:5,view:'paper',bend:'flat',face:'Cutive Mono',margin:8});
 let pages=new Map(),dirty=ls.get('tw-unsaved',{}),cur,mask='',filter='all',month=new Date(),col=null,uid=null,ready=false,busy=false,timer,storeOK=true;
 for(const e of Object.values(dirty))if(!e.del)pages.set(e.id,e);
@@ -269,9 +270,32 @@ function light(){
   const tint=a=>`rgba(${Math.round(80+w*120)},${Math.round(60+w*35)},${Math.round(70-w*50)},${a})`;
   $('lamp').style.background=`radial-gradient(${r}px ${r*.82}px at ${x}px ${y}px,${`rgba(255,${Math.round(236-w*50)},${Math.round(225-w*115)},${.1+w*.16})`},${tint(.1+w*.12+g*.6)} 45%,rgba(20,17,13,.8) 78%,rgba(17,14,11,.95))`}
 let ac;
+/* Android has a vibrate command. iPhones do not, but some iOS versions tap when a switch flips. */
+const FEEL={key:12,space:8,return:[10,35,18],bell:[22,45,22]};
+function buzz(kind){
+  if(!opt.buzz)return;
+  try{if(navigator.vibrate){navigator.vibrate(FEEL[kind]);return}
+    if(!touchy.matches)return;const l=el('label'),i=el('input',{type:'checkbox'});i.setAttribute('switch','');l.style.display='none';l.append(i);document.head.append(l);l.click();l.remove()}catch{}
+}
+/* phones only allow sound after a finished tap, and pause it when the app is left */
+let missed=null;
+function session(){try{if(navigator.audioSession)navigator.audioSession.type=opt.sound==='loud'?'playback':'ambient'}catch{}}
+async function wake(e){
+  if(e&&!e.isTrusted||!opt.sound)return;
+  try{if(!ac){session();ac=new(window.AudioContext||window.webkitAudioContext)()}
+    if(ac.state!=='running'){const was=ac;await Promise.race([ac.resume(),new Promise(r=>setTimeout(r,500))]);if(was===ac&&ac.state!=='running'){ac=null;was.close().catch(()=>{});return}}
+    const m=missed;missed=null;if(m&&Date.now()-m.t<700)sing(m.kind)}catch{}
+}
+for(const t of['touchend','click','keydown'])addEventListener(t,wake,{capture:true,passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&ac.state!=='running')ac.resume().catch(()=>{})});
 function noise(kind){
+  if(document.hidden)return;
+  if(navigator.userActivation?.hasBeenActive!==false)buzz(kind);
   if(!opt.sound)return;
-  try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+  if(ac?.state==='running')sing(kind);else missed={kind,t:Date.now()};
+}
+function sing(kind){
+  try{
     const t=ac.currentTime,burst=(at,len,freq,vol)=>{const n=Math.ceil(ac.sampleRate*len),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**4;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=freq;f.Q.value=.9;g.gain.value=vol;s.connect(f).connect(g).connect(ac.destination);s.start(at)};
     if(kind==='key'){burst(t,.05,1700+Math.random()*700,.75);burst(t+.012,.07,320,.6)}
     else if(kind==='space')burst(t,.07,420,.7);
@@ -369,7 +393,7 @@ function dress(keep){
   for(const g of document.querySelectorAll('[data-k]'))[...g.children].forEach((b,i)=>b.setAttribute('aria-pressed',(g.dataset.k==='night'?isNight():opt[g.dataset.k])===SEG[g.dataset.k][i][0]));
   [...$('papers').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===opt.paper));
   if(!keep)ls.set('tw-options',opt);if(cur){place(machine()||cx?2:0);light();document.fonts?.ready.then(()=>place(0))}}
-for(const g of document.querySelectorAll('[data-k]'))g.append(...SEG[g.dataset.k].map(([v,n])=>el('button',{className:'btn',textContent:n,onclick:()=>{opt[g.dataset.k]=v;dress();if(g.dataset.k==='sound')noise('bell');if(g.dataset.k==='hello')hello()}})));
+for(const g of document.querySelectorAll('[data-k]'))g.append(...SEG[g.dataset.k].map(([v,n])=>el('button',{className:'btn',textContent:n,onclick:()=>{opt[g.dataset.k]=v;dress();if(g.dataset.k==='sound'){session();if(v){noise('bell');wake()}}if(g.dataset.k==='buzz'&&v)buzz('bell');if(g.dataset.k==='hello')hello()}})));
 const dots=(id,arr,fn,kind)=>$(id).append(...arr.map(([n,c],i)=>{const b=el('button',{className:'dot',title:n,onclick:()=>fn(i)});b.style.background=c;b.setAttribute('aria-label',n+' '+kind);return b}));
 dots('papers',PAPERS,i=>{opt.paper=i;dress()},'paper');dots('inks',INKS,i=>{cur.ink=opt.ink=i;ls.set('tw-options',opt);ribbon();if(pages.has(cur.id))edited()},'ribbon');
 for(const k of['dark','size','margin','warm','glow','beam']){const r=$('r-'+k);r.value=opt[k];r.oninput=()=>{opt[k]=+r.value;if(['warm','glow','beam'].includes(k))opt.night=true;dress()}}
@@ -380,7 +404,7 @@ const themed=new MutationObserver(()=>dress(true));themed.observe(document.docum
 const WARM=['hi :)','hi :)','hello, you :)','hey, you made it!','You are doing better than you think.','I am glad you are here.','Small steps still count.','Take your time. No rush.','You are allowed to rest.','Someone is happy you exist.','Be as kind to you as you are to others.','Hard days end too.','Your words matter.','It is okay to start over.','You make things brighter.','Breathe in. Breathe out. Good.','You do not have to be perfect.','Tell me everything.','Proud of you, really.','One good thing today. What was it?','Your ideas are worth keeping.','It is okay to ask for help.'];
 const byTime=()=>{const h=new Date().getHours();return h<5?'Up late? Be gentle with yourself.':h<12?'good morning :)':h<17?'good afternoon :)':h<21?'good evening :)':'Sleep well tonight.'};
 let helloN=0,helloWas='';
-async function hello(loud){
+async function hello(){
   const n=++helloN,box=$('hi'),pod=$('hipod'),mid=()=>{pod.classList.add('ret');pod.style.transform=`translateX(${box.clientWidth/2}px)`};box.hidden=!opt.hello;
   if(!opt.hello){box.replaceChildren();mid();return}
   let say;do say=Math.random()<.15?byTime():WARM[Math.floor(Math.random()*WARM.length)];while(say===helloWas);helloWas=say;box.setAttribute('aria-label',say+' Tap for another message.');
@@ -390,10 +414,10 @@ async function hello(loud){
   const at=c=>{pod.style.transform=`translateX(${Math.max(76,Math.min(box.clientWidth-76,28+c*cw))}px)`},wait=t=>new Promise(r=>setTimeout(r,t));
   if(calm.matches){box.replaceChildren(...lines.map(t=>el('span',{textContent:t})));at(lines[lines.length-1].length);return}
   box.replaceChildren();pod.classList.add('ret');at(0);await wait(380);
-  for(const t of lines){if(n!==helloN)return;const row=el('span');box.append(row);if(row!==box.firstChild){pod.classList.add('ret');at(0);if(loud)noise('return');await wait(330)}pod.classList.remove('ret');
-    for(let i=0;i<t.length;i++){if(n!==helloN)return;at(i);if(t[i]!==' '){tap(pod.firstChild,20);if(loud)noise('key')}row.textContent+=t[i];at(i+1);await wait(48+Math.random()*50+(/[.,!?]/.test(t[i])?170:0))}}
+  for(const t of lines){if(n!==helloN)return;const row=el('span');box.append(row);if(row!==box.firstChild){pod.classList.add('ret');at(0);noise('return');await wait(330)}pod.classList.remove('ret');
+    for(let i=0;i<t.length;i++){if(n!==helloN)return;at(i);if(t[i]!==' '){tap(pod.firstChild,20);noise('key')}row.textContent+=t[i];at(i+1);await wait(48+Math.random()*50+(/[.,!?]/.test(t[i])?170:0))}}
 }
-$('hi').onclick=()=>hello(true);
+$('hi').onclick=()=>hello();
 $('hipod').onclick=()=>{tap($('hipod').firstChild,10);noise('key');setTimeout(fresh,calm.matches?0:120)};
 
 /* ---- buttons ---- */
