@@ -114,20 +114,35 @@ header.bar0{padding-top:calc(6px + env(safe-area-inset-top))}.pane{padding-top:c
 #install{background:#f6ecd2;color:#2a2320;border-radius:4px;padding:12px 14px;margin-top:18px;font-size:15px}#install button{text-decoration:underline;min-height:44px}
 .hint{font-size:15px;color:var(--soft);margin:0 0 10px}
 @media(max-width:359px){h2{font-size:32px}#nav h2 svg{height:34px}}#nav header>span{white-space:nowrap}
+.leaf .n{white-space:pre-line;padding-right:36px}#ink .rd{color:var(--alt)}#two[aria-pressed=true]{background:#b3261e33;box-shadow:inset 0 0 0 2px #b3261e}.redon #text{caret-color:#b3261e}.ico#two svg{width:26px}
+.slip{position:relative;margin-top:18px;padding:14px 16px;border-radius:3px;background:#f6ecd2;color:#2a2320;box-shadow:0 3px 7px #0006;--on:#2a2320;--onink:#f6ecd2}.slip p{margin:0 0 10px;font:400 18px/1.35 'Special Elite',monospace}.slip small{display:block;font-size:14px;color:#8f2a24;font-weight:700;margin-bottom:4px}.slip .btn{color:#2a2320}.slip .solid{color:#f6ecd2;margin-right:6px}.slip .btn:hover{background:#2a23201a}.slip .solid:hover{background:#2a2320}#due{border-left:6px solid #8f2a24}.night .slip{background:#dfd3b6}
+#shots{display:flex;flex-wrap:wrap;gap:18px 20px;padding:14px 6px 12px}#shots:empty{display:none}.shot{width:calc(50% - 16px);max-width:230px;align-self:flex-start;position:relative;padding:8px;background:#fffdf6;box-shadow:0 3px 8px #0005;rotate:-1.6deg}.shot:nth-child(even){rotate:1.4deg}.shot:only-child{width:min(78%,300px);max-width:none}.shot img{display:block;width:100%;object-fit:cover;background:#d9cba8}.shot::before{content:"";position:absolute;z-index:1;top:-10px;left:50%;width:64px;height:20px;margin-left:-32px;background:#e8d59ad0;box-shadow:0 1px 2px #0002}
+.leaf .pad{position:absolute;right:8px;top:7px;width:24px}.leaf:has(.pad) b{padding-right:24px}
+#mine{list-style:none;margin:8px 0 0;padding:0}#mine li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#mine span{flex:1}#mform input{flex:1 1 180px}#mform .btn{flex:0 0 auto}
+#mnew,dialog input{width:100%;height:46px;border:2px solid var(--line);border-radius:6px;background:#fbf3dd;color:#2a2320;padding:0 12px}
+dialog{width:min(440px,calc(100% - 28px));max-height:calc(100% - 40px);overflow-y:auto;border:0;border-radius:10px;padding:20px;background:#f3e6c8;color:#2a2320;--ink:#2a2320;--on:#2a2320;--onink:#f6ecd2;--line:#b9a47f;box-shadow:0 12px 50px #000a}dialog::backdrop{background:#140b06b0}dialog header{display:flex;justify-content:space-between;align-items:center}dialog input{margin:4px 0 10px}dialog p{margin:10px 0}#cbad{color:#8f1d16;font-weight:700;min-height:22px}#dphoto img{display:block;max-width:100%;max-height:62vh;margin:auto;background:#fffdf6;padding:8px;box-shadow:0 3px 10px #0006}
+#lform[hidden]{display:none}#lform label{font-weight:700}#lstamp .btn{padding:4px 8px}#lstamp svg{width:40px;height:40px;display:block}#lgo,#psend{width:100%;margin-top:20px;min-height:50px}#psend:disabled{opacity:.5}#pics{display:grid;gap:14px;margin-top:12px}#pics img{width:100%;box-shadow:0 3px 12px #0006}
+#stage{overflow:hidden;padding:150px 10px 30px}.env{position:relative;width:min(320px,100%);aspect-ratio:300/190;margin:auto;perspective:900px}.env>*{position:absolute}.env .bk{inset:0;background:#cdb68c}.env .lt{left:6%;width:88%;height:88%;top:-68%;background:#f6ecd2 top/cover;box-shadow:0 0 8px #0005;transition:top 1s ease-in}.env .pk{inset:0;background:#e9d8ae;clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);z-index:2}.env .lid{left:0;top:0;width:100%;height:62%;background:#dcc796;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transform:rotateX(180deg);transition:transform .7s 1s,z-index 0s 1.3s}#waxed{left:50%;top:58%;width:76px;margin:-38px 0 0 -38px;z-index:4;scale:0;transition:scale .25s 1.9s cubic-bezier(.3,1.6,.6,1)}.go .lt{top:7%}.go .lid{transform:none;z-index:3}.go #waxed{scale:1}
+@media(max-width:480px){header.bar0 .ico{width:42px}}
 </style></head><body>
-<div id="feed"><div id="sheet"><div id="mark" hidden></div><div id="top"><span id="count"></span><span id="when"></span></div><input id="title" placeholder="Title" aria-label="Note title" autocomplete="off"><div id="body"><div id="ink" aria-hidden="true"></div><textarea id="text" aria-label="Note" placeholder="Start typing" spellcheck="false" autocorrect="off"></textarea></div><div class="rod" id="rod"><button class="pod" id="cap" aria-label="Note options. Press and hold for the night light." title="Tap for note options, hold for the night light"><i class="tee" id="tee"></i></button></div></div></div>
+<div id="feed"><div id="sheet"><div id="mark" hidden></div><div id="top"><span id="count"></span><span id="when"></span></div><input id="title" placeholder="Title" aria-label="Note title" autocomplete="off"><div id="shots"></div><div id="body"><div id="ink" aria-hidden="true"></div><textarea id="text" aria-label="Note" placeholder="Start typing" spellcheck="false" autocorrect="off"></textarea></div><div class="rod" id="rod"><button class="pod" id="cap" aria-label="Note options. Press and hold for the night light." title="Tap for note options, hold for the night light"><i class="tee" id="tee"></i></button></div></div></div>
 <div id="lamp"></div>
 <div id="rig"><div id="roll"><button id="lever" tabindex="-1" aria-label="Carriage return: new line" title="New line"></button></div><div id="mach"><i id="tape"></i><i class="spool" id="sl"></i><i class="spool" id="sr"></i><div id="pit"><svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><g id="arms" stroke="#a39b8c" stroke-width="1.6"></g></svg></div><div id="plate" aria-hidden="true">Typewriter</div><div id="keys"></div></div></div>
-<header class="bar0"><button class="btn" id="menu" aria-expanded="false">‹ Notes</button><button class="btn ico" id="check" aria-label="Checklist line" title="Checklist line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l2 2 3-4M3 17l2 2 3-4M12 6h9M12 17h9"/></svg></button><span id="status" role="status">Opening your notes</span><button class="btn ico" id="dots" aria-expanded="false" aria-label="Note options" title="Note options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.5"/></svg></button></header>
+<header class="bar0"><button class="btn" id="menu" aria-expanded="false">‹ Notes</button><button class="btn ico" id="check" aria-label="Checklist line" title="Checklist line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l2 2 3-4M3 17l2 2 3-4M12 6h9M12 17h9"/></svg></button><button class="btn ico" id="two" aria-pressed="false" aria-label="Type in red" title="Type in red, or colour the selected words"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v6H3z" fill="#241f1c" stroke="#d6cfc0" stroke-width="1.4"/><path d="M3 12h18v6H3z" fill="#b3261e" stroke="#d6cfc0" stroke-width="1.4"/></svg></button><span id="status" role="status">Opening your notes</span><button class="btn ico" id="dots" aria-expanded="false" aria-label="Note options" title="Note options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.5"/></svg></button></header>
 <section class="pane" id="nav" aria-label="Your notes"><header><h2 tabindex="-1"><svg viewBox="40 40 432 420" aria-hidden="true"><path d="M160 60h192v150H160z" fill="#fbf3dd" stroke="#1d1b1a" stroke-width="10" stroke-linejoin="round"/><path d="M188 100h136M188 130h136M188 160h84" stroke="#8f2a24" stroke-width="9" stroke-linecap="round"/><path d="M96 182l-34-22" stroke="#b9b4a8" stroke-width="13" stroke-linecap="round"/><rect x="72" y="188" width="368" height="44" rx="12" fill="#3b3734" stroke="#1d1b1a" stroke-width="10"/><rect x="50" y="180" width="30" height="60" rx="9" fill="#1d1b1a"/><rect x="432" y="180" width="30" height="60" rx="9" fill="#1d1b1a"/><path d="M112 236h288l24 84 32 104q4 26-24 26H80q-28 0-24-26l32-104z" fill="#1d1b1a"/><path d="M190 250h132q-6 58-66 58t-66-58z" fill="#6b6259"/><path d="M256 304v-44M232 300l-14-40M280 300l14-40" stroke="#1d1b1a" stroke-width="5"/><circle cx="142" cy="278" r="21" fill="#c0932f"/><circle cx="370" cy="278" r="21" fill="#c0932f"/><circle cx="146" cy="352" r="13" fill="#f6ecd2" stroke="#b9b4a8" stroke-width="5"/><circle cx="190" cy="352" r="13" fill="#f6ecd2" stroke="#b9b4a8" stroke-width="5"/><circle cx="234" cy="352" r="13" fill="#f6ecd2" stroke="#b9b4a8" stroke-width="5"/><circle cx="278" cy="352" r="13" fill="#f6ecd2" stroke="#b9b4a8" stroke-width="5"/><circle cx="322" cy="352" r="13" fill="#f6ecd2" stroke="#b9b4a8" stroke-width="5"/><circle cx="366" cy="352" r="13" fill="#f6ecd2" stroke="#b9b4a8" stroke-width="5"/><circle cx="124" cy="396" r="13" fill="#f6ecd2" stroke="#b9b4a8" stroke-width="5"/><circle cx="168" cy="396" r="13" fill="#f6ecd2" stroke="#b9b4a8" stroke-width="5"/><circle cx="212" cy="396" r="13" fill="#f6ecd2" stroke="#b9b4a8" stroke-width="5"/><circle cx="256" cy="396" r="13" fill="#f6ecd2" stroke="#b9b4a8" stroke-width="5"/><circle cx="300" cy="396" r="13" fill="#f6ecd2" stroke="#b9b4a8" stroke-width="5"/><circle cx="344" cy="396" r="13" fill="#f6ecd2" stroke="#b9b4a8" stroke-width="5"/><circle cx="388" cy="396" r="13" fill="#f6ecd2" stroke="#b9b4a8" stroke-width="5"/><rect x="176" y="420" width="160" height="17" rx="8" fill="#f6ecd2"/></svg>My notes</h2><span><button class="btn ico" id="find" aria-label="Search" aria-expanded="false" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button><button class="btn ico" id="bin" aria-label="Deleted notes" aria-pressed="false" title="Deleted notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></span></header>
 <input id="q" type="search" placeholder="Search your notes" aria-label="Search your notes" hidden>
 <div id="install" hidden><span id="howto"></span> <button id="noinstall">Hide this</button></div>
 <div id="hello"><div id="hcar"><button id="hi" title="Tap for another message"></button><div class="bar"></div></div><button id="hipod" aria-label="Type a new note" title="Type a new note"><i class="tee"></i>Start typing</button></div>
+<div id="due" class="slip" hidden><p id="duetext"></p><button class="btn solid" id="duego">Save a backup</button><button class="btn" id="duelater">Later</button></div>
+<div id="idea" class="slip" hidden><small>Something to write about</small><p id="itext"></p><button class="btn solid" id="iwrite">Write it</button><button class="btn" id="inext">Another</button></div>
 <div id="tabs" role="group" aria-label="Stamps and folders"></div>
 <div id="list"></div><p id="none"></p><button class="btn" id="all">Download every note</button></section>
 <section class="pane" id="more" aria-label="Note options"><header><h2 tabindex="-1">This note</h2><button class="btn" data-close>Done</button></header>
 <h3>Stamp</h3><div class="seg" id="flowers"></div>
 <h3><label for="folder">Folder</label></h3><input id="folder" list="folders" maxlength="30" placeholder="Type a folder name" autocomplete="off"><datalist id="folders"></datalist>
+<h3>Share</h3><div class="seg"><button class="btn" id="letter">Send as a letter</button><button class="btn" id="aspic">Save as a picture</button></div>
+<h3>Photos</h3><div class="seg"><button class="btn" id="addpic">Add a photo</button></div><input type="file" id="pfile" accept="image/*" multiple hidden>
+<h3>Secret</h3><div class="seg"><button class="btn" id="secret">Make it secret</button><button class="btn" id="locknow" hidden>Lock now</button></div>
 <h3>Actions</h3><div class="seg"><button class="btn" id="pin">Pin to top</button><button class="btn" id="copy">Copy</button><button class="btn" id="save">Download</button><button class="btn" id="del">Delete</button></div></section>
 <section class="pane" id="look" aria-label="Style"><header><h2 tabindex="-1">Style</h2><button class="btn" data-close>Close</button></header>
 <h3>Type with</h3><div class="seg" data-k="view"></div><h3>Typewriter colour</h3><div class="seg" data-k="color"></div><h3>Carriage</h3><div class="seg" data-k="carriage"></div><div id="touch"><h3>On a phone, type with</h3><div class="seg" data-k="keys"></div></div>
@@ -138,12 +153,22 @@ header.bar0{padding-top:calc(6px + env(safe-area-inset-top))}.pane{padding-top:c
 <h3>Letters</h3><div class="seg" data-k="face"></div><label class="r">Size<input id="r-size" type="range" min="15" max="28"></label><label class="r">Margins<input id="r-margin" type="range" min="5" max="24"></label>
 <h3>Night light</h3><div class="seg" data-k="night"></div><label class="r">Warmth<input id="r-warm" type="range" min="0" max="100"></label><label class="r">Brightness<input id="r-glow" type="range" min="20" max="100"></label><label class="r">Beam<input id="r-beam" type="range" min="25" max="100"></label>
 <h3><label for="mono">Your initials on every page</label></h3><input id="mono" maxlength="3" autocomplete="off" placeholder="Up to 3 letters">
-<h3>Little messages</h3><div class="seg" data-k="hello"></div>
+<h3>Little messages</h3><div class="seg" data-k="hello"></div><div class="seg" data-k="mix" style="margin-top:10px"></div><form id="mform" class="row"><input id="mnew" maxlength="60" placeholder="Add your own message" aria-label="Add your own message" autocomplete="off"><button class="btn solid">Add</button></form><ul id="mine"></ul>
+<h3>Writing ideas on Notes</h3><div class="seg" data-k="idea"></div>
 <h3>Sound</h3><div class="seg" data-k="sound"></div><p class="hint" style="margin-top:10px">“Even on silent” plays when your phone is muted, and it may pause your music.</p>
+<h3>Typewriter sound</h3><div class="seg" data-k="tone"></div>
+<h3>In the background</h3><div class="seg" data-k="bg"></div><label class="r">Loudness<input id="r-bgvol" type="range" min="5" max="100"></label>
 <h3>Vibration</h3><div class="seg" data-k="buzz"></div>
-<h3>Back up</h3><p class="hint">Your notes live only on this device. Save a backup file now and then, or use one to move your notes to another device.</p><div class="seg"><button class="btn" id="backup">Save a backup</button><button class="btn" id="restore">Open a backup</button></div><input type="file" id="bfile" accept=".json,application/json" hidden>
+<h3>Back up</h3><p class="hint">Your notes live only on this device. Save a backup file now and then, or use one to move your notes to another device.</p><p class="hint" id="lastback"></p><div class="seg"><button class="btn" id="backup">Save a backup</button><button class="btn" id="restore">Open a backup</button></div><input type="file" id="bfile" accept=".json,application/json" hidden>
+<h3>Remind me to back up</h3><div class="seg" data-k="remind"></div>
 </section>
 <nav id="dock" aria-label="Main"><button class="tab" id="home"><svg viewBox="0 0 30 26" aria-hidden="true"><rect x="4" y="3" width="9" height="9" rx="3"/><rect x="17" y="3" width="9" height="9" rx="3"/><rect x="4" y="15" width="9" height="9" rx="3"/><rect x="17" y="15" width="9" height="9" rx="3"/></svg>Notes</button><button id="add" aria-label="New note" title="New note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button><button class="tab" id="aa"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M15 23S4 17 4 10a5.6 5.6 0 0 1 11-2 5.6 5.6 0 0 1 11 2c0 7-11 13-11 13z"/></svg>Style</button></nav>
+<dialog id="dcode" aria-labelledby="ctitle"><form id="cform"><h2 id="ctitle"></h2><p id="chelp"></p><input id="c1" type="password" aria-label="Passcode" placeholder="Passcode" autocomplete="off"><input id="c2" type="password" aria-label="Type it again" placeholder="Type it again" autocomplete="off"><p id="cbad" role="alert"></p><div class="row"><button class="btn solid" id="cgo">Unlock</button><button class="btn" type="button" data-shut>Cancel</button></div></form></dialog>
+<dialog id="dphoto" aria-label="Photo"><img id="pbig" alt="Photo"><div class="row"><button class="btn" id="prm">Remove photo</button><button class="btn solid" data-shut>Done</button></div></dialog>
+<dialog id="dpic" aria-labelledby="ptitle"><header><h2 id="ptitle"></h2><button class="btn" data-shut>Close</button></header>
+<form id="lform"><label for="lto">To</label><input id="lto" maxlength="40" autocomplete="off" placeholder="Who is it for?"><label for="lfrom">From</label><input id="lfrom" maxlength="40" autocomplete="off" placeholder="Your name or a nickname"><h3>Stamp</h3><div class="seg" id="lstamp"></div><h3>Wax seal</h3><div class="seg" id="lwax"></div><button class="btn solid" id="lgo">Fold and seal it</button></form>
+<div id="stage" hidden aria-hidden="true"><div class="env"><i class="bk"></i><i class="lt"></i><i class="pk"></i><i class="lid"></i><canvas id="waxed" width="160" height="160"></canvas></div></div>
+<p id="pwait" role="status" hidden>Rolling it out…</p><div id="pics"></div><button class="btn solid" id="psend">Send or save it</button></dialog>
 <div id="toast" role="status" hidden><span></span><button class="btn">Undo</button></div>
 <script>
 {
@@ -152,25 +177,29 @@ const iso=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,
 const day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const nice=s=>day(s).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});
 const INKS=[['Black','#241f1c'],['Blue','#24407f'],['Red','#a3241d'],['Violet','#573077']],PAPERS=[['Old cream','#f6ecd2'],['White','#fbf8f0'],['Canary','#f6e29a'],['Air mail blue','#dde8ee'],['Pale green','#e1ead6']],FLOWERS={Red:'Heart',Pink:'Rose',Yellow:'Star',Blue:'Bird',White:'Leaf'};
-const SEG={hello:[[true,'On'],[false,'Off']],view:[['machine','Whole typewriter'],['paper','Just the paper']],carriage:[['real','Moves like a real one'],['gentle','Moves a little']],keys:[['type','Typewriter keys'],['phone','Phone keyboard']],fix:[['cross','Cross out'],['erase','Erase']],color:[['black','Black'],['green','Mint'],['red','Cherry'],['blue','Blue'],['cream','Cream']],lines:[['lined','Lined'],['plain','Plain']],wear:[['clean','Neat'],['seasoned','A bit wobbly'],['worn','Faded'],['fresh','Inky']],face:[['Special Elite','Elite'],['Courier Prime','Courier'],['Cutive Mono','Cutive']],night:[[false,'Off'],[true,'On']],sound:[[true,'On'],['loud','Even on silent'],[false,'Off']],buzz:[[true,'On'],[false,'Off']]};
+const SEG={mix:[['mix','All of them'],['mine','Only mine']],tone:[['clicky','Clicky'],['soft','Soft'],['deep','Deep']],bg:[['none','None'],['rain','Rain'],['fire','Fireplace']],idea:[[true,'On'],[false,'Off']],remind:[[true,'On'],[false,'Off']],hello:[[true,'On'],[false,'Off']],view:[['machine','Whole typewriter'],['paper','Just the paper']],carriage:[['real','Moves like a real one'],['gentle','Moves a little']],keys:[['type','Typewriter keys'],['phone','Phone keyboard']],fix:[['cross','Cross out'],['erase','Erase']],color:[['black','Black'],['green','Mint'],['red','Cherry'],['blue','Blue'],['cream','Cream']],lines:[['lined','Lined'],['plain','Plain']],wear:[['clean','Neat'],['seasoned','A bit wobbly'],['worn','Faded'],['fresh','Inky']],face:[['Special Elite','Elite'],['Courier Prime','Courier'],['Cutive Mono','Cutive']],night:[[false,'Off'],[true,'On']],sound:[[true,'On'],['loud','Even on silent'],[false,'Off']],buzz:[[true,'On'],[false,'Off']]};
 const calm=matchMedia('(prefers-reduced-motion:reduce)'),touchy=matchMedia('(pointer:coarse)'),dusk=matchMedia('(prefers-color-scheme:dark)');
-const old=ls.get('tw-options',{}),opt={hello:true,color:'black',view:'machine',carriage:'real',keys:'type',sound:true,buzz:true,ink:0,fix:'cross',lines:'lined',wear:'seasoned',face:'Special Elite',paper:0,dark:92,size:19,margin:12,warm:55,glow:85,beam:60,mono:'',night:null,...old};
+const old=ls.get('tw-options',{}),opt={hello:true,color:'black',mix:'mix',tone:'clicky',bg:'none',bgvol:40,idea:true,remind:true,from:'',view:'machine',carriage:'real',keys:'type',sound:true,buzz:true,ink:0,fix:'cross',lines:'lined',wear:'seasoned',face:'Special Elite',paper:0,dark:92,size:19,margin:12,warm:55,glow:85,beam:60,mono:'',night:null,...old};
 if(![5,6,7].includes(opt.look))Object.assign(opt,{view:'paper',margin:8});
 if(opt.look!==7)Object.assign(opt,{look:7,view:'machine',paper:0,lines:'plain',face:'Special Elite'});
 let pages=new Map(),dirty=ls.get('tw-unsaved',{}),cur,mask='',filter='all',month=new Date(),col=null,uid=null,ready=false,busy=false,timer,storeOK=true;
-for(const e of Object.values(dirty))if(!e.del)pages.set(e.id,e);
-/* e.x lists crossed-out letters as "from-to" ranges; mask is the same thing, one digit per character */
-const unpack=e=>{const m=new Uint8Array(e.text.length);for(const r of String(e.x||'').split(',')){const[a,b]=r.split('-').map(Number);if(b>a)m.fill(1,a,b)}return Array.from(m).join('')};
-const pack=m=>[...m.matchAll(/1+/g)].map(r=>r.index+'-'+(r.index+r[0].length)).join(',');
-const read=e=>{if(!e.x)return e.text;const m=unpack(e);let s='';for(let i=0;i<m.length;i++)if(m[i]==='0')s+=e.text[i];return s};
+/* copies, so an unlocked secret note never slips into what gets stored */
+for(const e of Object.values(dirty))if(!e.del)pages.set(e.id,{...e});
+/* e.x lists crossed-out letters as "from-to" ranges; mask is the same thing, one digit per character: 1 crossed out, 2 typed in red, 3 both */
+const spans=(m,s,v)=>{for(const r of String(s||'').split(',')){const[a,b]=r.split('-').map(Number);if(b>a)for(let i=a;i<b&&i<m.length;i++)m[i]|=v}};
+const unpack=e=>{const m=new Uint8Array(e.text.length);spans(m,e.x,1);spans(m,e.r,2);return Array.from(m).join('')};
+const pack=(m,re=/[13]+/g)=>[...m.matchAll(re)].map(r=>r.index+'-'+(r.index+r[0].length)).join(',');
+const marks=()=>{cur.x=pack(mask);cur.r=pack(mask,/[23]+/g)};
+const read=e=>{if(!e.x)return e.text;const m=unpack(e);let s='';for(let i=0;i<m.length;i++)if(!(m[i]&1))s+=e.text[i];return s};
 
 /* ---- saving: every edit is kept in this browser first, then sent to the private store ---- */
-const strip=e=>({id:e.id,kind:e.kind,title:e.title,text:e.text,x:e.x||'',gone:e.gone||0,folder:folderOf(e),flower:e.flower||'',date:e.date,ink:e.ink||0,pin:!!e.pin,created:e.created,updated:e.updated});
+const strip=e=>({id:e.id,kind:e.kind,...(e.secret?{title:'',text:'',x:'',r:'',folder:'',flower:'',secret:true,sec:e.sec}:{title:e.title,text:e.text,x:e.x||'',r:e.r||'',folder:folderOf(e),flower:e.flower||''}),photos:(e.photos||[]).map(p=>({id:p.id,r:p.r})),gone:e.gone||0,date:e.date,ink:e.ink||0,pin:!!e.pin,created:e.created,updated:e.updated});
 const folderOf=e=>String(e.folder??(e.kind==='journal'?'Journal':''));
 function say(t){if($('status').textContent!==t)$('status').textContent=t}
 function words(){const n=(read(cur).match(/\S+/g)||[]).length;return n+(n===1?' word':' words')}
 function state(){const left=Object.keys(dirty).length;$('count').textContent=words();const how=col?(left?'busy':'ok'):ready?(storeOK?'ok':'bad'):'busy';for(const p of document.querySelectorAll('.pod')){p.classList.remove('ok','busy','bad');p.classList.add(how)}say(col?(left?'Saving':'Saved'):ready?(storeOK?'Saved':'Not saved: phone storage is full'):'Connecting')}
-function touch(e,del){e.updated=Date.now();dirty[e.id]=del?{id:e.id,del:true,updated:e.updated,uid}:{...strip(e),uid};storeOK=ls.set('tw-unsaved',dirty);state();clearTimeout(timer);timer=setTimeout(flush,700)}
+function touch(e,del){e.updated=Date.now();if(del){dirty[e.id]={id:e.id,del:true,updated:e.updated,uid};storeOK=ls.set('tw-unsaved',dirty);state()}else if(e.secret&&e.open)seal(e);else write(e)}
+function write(e){dirty[e.id]={...strip(e),uid};storeOK=ls.set('tw-unsaved',dirty);state()}
 async function flush(){
   if(!col||busy)return;busy=true;let bad=false;
   for(const id of Object.keys(dirty)){const d=dirty[id];if(d.uid&&d.uid!==uid)continue;
@@ -191,23 +220,24 @@ function connect(){ready=true;for(const[k,d]of Object.entries(dirty))if(d.del)de
 
 /* ---- pages ---- */
 const make=()=>({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),kind:'note',title:'',text:'',x:'',gone:0,folder:filter.startsWith('f:')?filter.slice(2):'',flower:filter.startsWith('w:')?filter.slice(2):'',date:iso(),ink:opt.ink,pin:false,created:Date.now(),updated:Date.now()});
-const latest=()=>{const e=pages.get(ls.get('tw-last',''));return e&&!e.gone?e:[...pages.values()].filter(e=>!e.gone).sort((a,b)=>b.updated-a.updated)[0]};
+const shutOut=e=>e.secret&&!e.open;
+const latest=()=>{const e=pages.get(ls.get('tw-last',''));return e&&!e.gone&&!shutOut(e)?e:[...pages.values()].filter(e=>!e.gone&&!shutOut(e)).sort((a,b)=>b.updated-a.updated)[0]};
 const fresh=()=>{const e=make();e.asked=true;open(e);if(opt.view==='paper')T.focus({preventScroll:true})};
-function open(e,focus=true){cur=e;ls.set('tw-last',e.id);show();list();state();if(focus)pane();if(focus&&!touchy.matches)$('text').focus({preventScroll:true})}
+function open(e,focus=true){if(shutOut(e)){askCode(()=>{const n=pages.get(e.id);if(n&&!shutOut(n))open(n,focus)});return}cur=e;ls.set('tw-last',e.id);show();list();state();if(focus)pane();if(focus&&!touchy.matches)$('text').focus({preventScroll:true})}
 function show(end=true){const t=$('text'),p=t.selectionStart;t.value=cur.text;cur.text=t.value;mask=unpack(cur);$('title').value=cur.title;$('folder').value=folderOf(cur);$('when').textContent=nice(cur.date);extras();const at=end?cur.text.length:Math.min(p,cur.text.length);t.setSelectionRange(at,at);ribbon();draw();place(2)}
-function edited(){const first=!pages.has(cur.id);if(first){if(!cur.text&&!cur.title)return;pages.set(cur.id,cur)}touch(cur);clearTimeout(list.t);list.t=setTimeout(list,first?0:400)}
+function edited(){const first=!pages.has(cur.id);if(first){if(!cur.text&&!cur.title&&!(cur.photos||[]).length)return;pages.set(cur.id,cur)}touch(cur);clearTimeout(list.t);list.t=setTimeout(list,first?0:400)}
 function el(tag,o={},...kids){const n=Object.assign(document.createElement(tag),o);n.append(...kids);return n}
 const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l-1 7 4 4H5l4-4zM12 14v7"/></svg>';
 const ART={Red:['#a8322b','<path d="M20 28s-8-5-8-10.500a4.300 4.300 0 0 1 8-2 4.300 4.300 0 0 1 8 2c0 5.500-8 10.500-8 10.500z" fill="#fbf3dd"/>'],Pink:['#b4607a','<circle cx="20" cy="16" r="5.500" fill="#fbf3dd"/><path d="M20 22v8M20 28q-5 0-6-4M20 27q5 0 6-4" stroke="#fbf3dd" stroke-width="2" fill="none"/><path d="M17.500 16a2.500 2.500 0 0 1 5 0 1.500 1.500 0 0 1-3 0" stroke="#b4607a" stroke-width="1.300" fill="none"/>'],Yellow:['#b98320','<path d="M20 11l2.700 6 6.300.700-4.700 4.300 1.300 6.300L20 25l-5.600 3.300 1.300-6.300-4.700-4.300 6.300-.700z" fill="#fbf3dd"/>'],Blue:['#3c6685','<path d="M11 21q5 1 8-3 1-5 5.500-5 2.500 0 3.500 2l2.500 1-2.500 1q0 7-7 8.500-6 1-10-4.500z" fill="#fbf3dd"/><circle cx="25" cy="16" r="1" fill="#3c6685"/>'],White:['#4d7251','<path d="M13 28q-2-14 14-16 1 15-12 13" fill="#fbf3dd"/><path d="M13 29q3-7 9-11" stroke="#4d7251" stroke-width="1.500" fill="none"/>']};
 const flower=n=>`<svg class="fl" viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="5" width="26" height="30" fill="#fffaf0" stroke="#fffaf0" stroke-width="4" stroke-dasharray="0 4.700" stroke-linecap="round"/><rect x="9" y="7" width="22" height="26" fill="${ART[n][0]}"/>${ART[n][1]}</svg>`;
-const shut=new Set();
+const shut=new Set(),LOCK='<svg class="pad" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#6a5a4c" stroke-width="2.4"/><rect x="4" y="11" width="16" height="11" rx="2" fill="#c0932f" stroke="#6a4a14"/><circle cx="12" cy="16" r="1.8" fill="#3a2708"/></svg>';
 const CHEV='<svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 1l9 9 9-9"/></svg>';
 function leaf(e){
   const lines=read(e).split('\n').map(l=>l.replace(/^\[[ x]\] /,'').trim()).filter(Boolean),name=e.title||lines[0]||'New note';
-  const b=el('button',{className:'leaf',onclick:()=>open(e)},el('b',{textContent:name.slice(0,160)}),el('span',{className:'t',textContent:(e.title||name.length>14?lines:lines.slice(1)).join(' ').slice(0,160)}),el('span',{className:'n',textContent:day(e.date).toLocaleDateString(undefined,{month:'short',day:'numeric'})}));b.dataset.w=FLOWERS[e.flower]?e.flower:'';
+  const b=el('button',{className:'leaf',onclick:()=>open(e)},el('b',{textContent:shutOut(e)?'Secret note':name.slice(0,160)}),el('span',{className:'t',textContent:shutOut(e)?'Tap to unlock':(e.title||name.length>14?lines:lines.slice(1)).join(' ').slice(0,160)}),el('span',{className:'n',textContent:day(e.date).toLocaleDateString(undefined,{month:'short',day:'numeric'})+((e.photos||[]).length?'\n'+e.photos.length+(e.photos.length>1?' photos':' photo'):'')}));if(e.secret)b.insertAdjacentHTML('beforeend',LOCK);b.dataset.w=FLOWERS[e.flower]?e.flower:'';
   if(FLOWERS[e.flower])b.insertAdjacentHTML('beforeend',flower(e.flower));
   b.setAttribute('aria-current',e.id===cur.id);const li=el('li',{},b);li.dataset.id=e.id;
-  if(e.gone){b.disabled=true;li.append(el('div',{className:'row'},el('button',{className:'btn solid',textContent:'Restore',onclick:()=>{e.gone=0;touch(e);list()}}),el('button',{className:'btn',textContent:'Delete forever',onclick:ev=>{const t=ev.currentTarget;if(!t.sure){t.sure=1;t.textContent='Tap again to delete';return}pages.delete(e.id);touch(e,true);list()}})))}
+  if(e.gone){b.disabled=true;li.append(el('div',{className:'row'},el('button',{className:'btn solid',textContent:'Restore',onclick:()=>{e.gone=0;touch(e);list()}}),el('button',{className:'btn',textContent:'Delete forever',onclick:ev=>{const t=ev.currentTarget;if(!t.sure){t.sure=1;t.textContent='Tap again to delete';return}pages.delete(e.id);touch(e,true);dropPhotos(e);spare();list()}})))}
   return li}
 function list(){
   const live=[...pages.values()].filter(e=>!e.gone),names=[...new Set(live.map(folderOf).filter(Boolean))].sort((a,b)=>a.localeCompare(b)),blooms=Object.keys(FLOWERS).filter(f=>live.some(e=>e.flower===f));
@@ -224,17 +254,17 @@ function list(){
     return open?[h,el('ul',{className:'files'},...es.map(leaf))]:[h]}));
   if(had)[...document.querySelectorAll('.files li')].find(l=>l.dataset.id===had)?.querySelector('button:not(:disabled)')?.focus();else if(hadM)[...document.querySelectorAll('.month')].find(m=>m.dataset.g===hadM)?.focus();
   $('none').textContent=rows.length?'':q?'Nothing matches that search.':bin?'Nothing deleted lately.':'No notes yet. Tap the + to roll in some paper.';
-  $('all').hidden=!live.length||!dl||bin;state();
+  $('all').hidden=!live.length||!dl||bin;state();nudge();idea();
 }
 const tap=(t,n)=>calm.matches||t.animate([{transform:'none'},{transform:`translateY(-${n}px)`,offset:.4},{transform:'none'}],{duration:120});
-function extras(){for(const b of $('flowers').children)b.setAttribute('aria-pressed',(cur.flower||'')===b.dataset.w);$('pin').setAttribute('aria-pressed',!!cur.pin);$('pin').textContent=cur.pin?'Pinned':'Pin to top'}
+function extras(){for(const b of $('flowers').children)b.setAttribute('aria-pressed',(cur.flower||'')===b.dataset.w);$('pin').setAttribute('aria-pressed',!!cur.pin);$('pin').textContent=cur.pin?'Pinned':'Pin to top';$('secret').textContent=cur.secret?'Not secret any more':'Make it secret';$('locknow').hidden=!cur.secret;photos()}
 
 /* ---- ink: the textarea takes the typing, #ink prints it letter by letter underneath ---- */
 let paras=[],lh=30;
 function para(t,m,hit){
   const d=el('div');let run='';const out=()=>{if(run){d.append(run);run=''}};
-  for(let i=0;i<t.length;i++){const c=t[i],x=m[i]==='1';
-    if(c!==' '&&(x&&!/[\ud800-\udfff\p{M}]/u.test(c)||/[\x21-\x7e\u00a1-\u024f]/.test(c))&&!/\p{M}/u.test(t[i+1]||'')){out();const s=el('i',{textContent:c,className:'k'+((c.charCodeAt(0)*31+i*i*7+i*13)%6)+(x?' x':'')+(i===hit?' hit':'')});d.append(s)}else run+=c}
+  for(let i=0;i<t.length;i++){const c=t[i],x=m[i]&1,rd=m[i]&2;
+    if(c!==' '&&((x||rd)&&!/[\ud800-\udfff\p{M}]/u.test(c)||/[\x21-\x7e\u00a1-\u024f]/.test(c))&&!/\p{M}/u.test(t[i+1]||'')){out();const s=el('i',{textContent:c,className:'k'+((c.charCodeAt(0)*31+i*i*7+i*13)%6)+(x?' x':'')+(rd?' rd':'')+(i===hit?' hit':'')});d.append(s)}else run+=c}
   out();if(/^\[x\] /.test(t))d.className='done';return d}
 function draw(hit=-1){
   const now=[];let at=0;for(const t of cur.text.split('\n')){now.push({t,m:mask.slice(at,at+t.length),at});at+=t.length+1}
@@ -282,13 +312,13 @@ function buzz(kind){
 let missed=null;
 function session(){try{if(navigator.audioSession)navigator.audioSession.type=opt.sound==='loud'?'playback':'ambient'}catch{}}
 async function wake(e){
-  if(e&&!e.isTrusted||!opt.sound)return;
+  if(e&&!e.isTrusted||!opt.sound&&opt.bg==='none')return;
   try{if(!ac){session();ac=new(window.AudioContext||window.webkitAudioContext)()}
     if(ac.state!=='running'){const was=ac;await Promise.race([ac.resume(),new Promise(r=>setTimeout(r,500))]);if(was===ac&&ac.state!=='running'){ac=null;was.close().catch(()=>{});return}}
-    const m=missed;missed=null;if(m&&Date.now()-m.t<700)sing(m.kind)}catch{}
+    weather();const m=missed;missed=null;if(m&&Date.now()-m.t<700)sing(m.kind)}catch{}
 }
 for(const t of['touchend','click','keydown'])addEventListener(t,wake,{capture:true,passive:true});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&ac.state!=='running')ac.resume().catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&ac.state!=='running')ac.resume().then(weather).catch(()=>{})});
 function noise(kind){
   if(document.hidden)return;
   if(navigator.userActivation?.hasBeenActive!==false)buzz(kind);
@@ -297,7 +327,7 @@ function noise(kind){
 }
 function sing(kind){
   try{
-    const t=ac.currentTime,burst=(at,len,freq,vol)=>{const n=Math.ceil(ac.sampleRate*len),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**4;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=freq;f.Q.value=.9;g.gain.value=vol;s.connect(f).connect(g).connect(ac.destination);s.start(at)};
+    const[hz,lo]={soft:[.5,.4],deep:[.36,1.25]}[opt.tone]||[1,1],t=ac.currentTime,burst=(at,len,freq,vol)=>{freq*=hz;vol*=lo;if(opt.tone==='deep')len*=1.5;const n=Math.ceil(ac.sampleRate*len),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**4;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=freq;f.Q.value=.9;g.gain.value=vol;s.connect(f).connect(g).connect(ac.destination);s.start(at)};
     if(kind==='key'){burst(t,.05,1700+Math.random()*700,.75);burst(t+.012,.07,320,.6)}
     else if(kind==='space')burst(t,.07,420,.7);
     else if(kind==='return'){for(let i=0;i<7;i++)burst(t+i*.032,.03,1100,.28);burst(t+.25,.09,260,.8)}
@@ -341,12 +371,12 @@ $('arms').innerHTML=Array.from({length:23},(_,i)=>{const a=Math.PI*(i+.5)/23;ret
 function sync(){
   const t=$('text'),a=cur.text,b=t.value;let p=0,z=0;const lim=Math.min(a.length,b.length,t.selectionEnd);
   while(p<lim&&a[p]===b[p])p++;while(z<Math.min(a.length,b.length)-p&&a[a.length-1-z]===b[b.length-1-z])z++;
-  mask=mask.slice(0,p)+'0'.repeat(b.length-p-z)+mask.slice(a.length-z);cur.text=b;cur.x=pack(mask);return{p,cut:a.length-p-z,add:b.length-p-z}}
-function commit(hit){cur.x=pack(mask);edited();state();draw(hit);place(1)}
-function cross(a,b){mask=mask.slice(0,a)+[...cur.text.slice(a,b)].reduce((s,c)=>s+(c==='\n'?'0':'1').repeat(c.length),'')+mask.slice(b);noise('key')}
+  mask=mask.slice(0,p)+(red?'2':'0').repeat(b.length-p-z)+mask.slice(a.length-z);cur.text=b;marks();return{p,cut:a.length-p-z,add:b.length-p-z}}
+function commit(hit){marks();edited();state();draw(hit);place(1)}
+function cross(a,b){mask=mask.slice(0,a)+[...mask.slice(a,b)].map((c,i)=>cur.text[a+i]==='\n'?'0':c|1).join('')+mask.slice(b);noise('key')}
 function back(){
   const t=$('text');let a=t.selectionStart,b=t.selectionEnd;
-  if(a===b){while(a>0&&mask[a-1]==='1')a--;if(!a||cur.text[a-1]==='\n')return a===b&&a>0?false:true;b=a;a-=/[\udc00-\udfff]/.test(cur.text[a-1])?2:1}
+  if(a===b){while(a>0&&mask[a-1]&1)a--;if(!a||cur.text[a-1]==='\n')return a===b&&a>0?false:true;b=a;a-=/[\udc00-\udfff]/.test(cur.text[a-1])?2:1}
   else t.setSelectionRange(b,b);
   cross(a,b);commit();return true}
 const T=$('text');
@@ -367,7 +397,7 @@ $('check').onpointerdown=e=>e.preventDefault();
 $('check').onclick=()=>{if(document.activeElement!==T){const p=T.selectionEnd;T.focus({preventScroll:true});T.setSelectionRange(p,p)}const{a,p,m}=box(),n=m?-4:4;T.setRangeText(m?'':'[ ] ',a,a+(m?4:0),'preserve');const at=Math.max(a,p+n);T.setSelectionRange(at,at);sync();noise('key');commit()};
 /* tapping a printed [ ] ticks it */
 T.addEventListener('click',e=>{const h=paras.find(q=>{if(!/^\[[ x]\] /.test(q.t))return false;const r=q.n.getBoundingClientRect(),z=q.n.querySelectorAll('i')[/^\[x/.test(q.t)?2:1]?.getBoundingClientRect();return z&&e.clientY>=r.top&&e.clientY<r.top+lh&&e.clientX>=r.left-14&&e.clientX<=z.right+6});
-  if(!h)return;const a=h.at,m=[0,h.t[1]];const y=m[1]===' '?'x':' ';T.setRangeText(y,a+1,a+2,'preserve');mask=mask.slice(0,a+1)+'0'+mask.slice(a+2);cur.text=T.value;const end=T.value.indexOf('\n',a),q=end<0?T.value.length:end;T.setSelectionRange(q,q);cur.x=pack(mask);noise('key');edited();draw();place()});
+  if(!h)return;const a=h.at,m=[0,h.t[1]];const y=m[1]===' '?'x':' ';T.setRangeText(y,a+1,a+2,'preserve');mask=mask.slice(0,a+1)+(mask[a+1]&2)+mask.slice(a+2);cur.text=T.value;const end=T.value.indexOf('\n',a),q=end<0?T.value.length:end;T.setSelectionRange(q,q);marks();noise('key');edited();draw();place()});
 document.addEventListener('selectionchange',()=>{if(document.activeElement===T&&cur&&T.value===cur.text)place()});
 T.addEventListener('keyup',e=>{if(/^(Arrow|Home|End|Page)/.test(e.key)&&machine())place(3)});
 const soft=()=>document.body.classList.toggle('soft',machine()&&touchy.matches&&opt.keys==='phone'&&document.activeElement===T);
@@ -384,7 +414,7 @@ $('pin').onclick=()=>{cur.pin=!cur.pin;extras();if(pages.has(cur.id)){edited();l
 /* ---- look ---- */
 const wide=matchMedia('(min-width:1000px)'),docked=()=>wide.matches&&opt.list!==false;wide.addEventListener('change',()=>{pane();dress(true)});
 const isNight=()=>{const th=document.documentElement.dataset.theme;return opt.night??(th?th==='dark':dusk.matches)};
-function ribbon(){const i=INKS[cur.ink]?cur.ink:0;document.documentElement.style.setProperty('--rib',INKS[i][1]);[...$('inks').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===i))}
+function ribbon(){const i=INKS[cur.ink]?cur.ink:0;document.documentElement.style.setProperty('--rib',INKS[i][1]);document.documentElement.style.setProperty('--alt',INKS[i===2?0:2][1]);[...$('inks').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===i))}
 function sizes(){const s=document.body.style;s.setProperty('--rh',$('rig').offsetHeight+'px');s.setProperty('--fh',$('feed').clientHeight+'px')}
 function dress(keep){
   const s=document.documentElement.style;lh=Math.round(opt.size*1.6);
@@ -394,7 +424,7 @@ function dress(keep){
   for(const g of document.querySelectorAll('[data-k]'))[...g.children].forEach((b,i)=>b.setAttribute('aria-pressed',(g.dataset.k==='night'?isNight():opt[g.dataset.k])===SEG[g.dataset.k][i][0]));
   [...$('papers').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===opt.paper));
   if(!keep)ls.set('tw-options',opt);if(cur){place(machine()||cx?2:0);light();document.fonts?.ready.then(()=>place(0))}}
-for(const g of document.querySelectorAll('[data-k]'))g.append(...SEG[g.dataset.k].map(([v,n])=>el('button',{className:'btn',textContent:n,onclick:()=>{opt[g.dataset.k]=v;dress();if(g.dataset.k==='sound'){session();if(v){noise('bell');wake()}}if(g.dataset.k==='buzz'&&v)buzz('bell');if(g.dataset.k==='hello')hello()}})));
+for(const g of document.querySelectorAll('[data-k]'))g.append(...SEG[g.dataset.k].map(([v,n])=>el('button',{className:'btn',textContent:n,onclick:()=>{opt[g.dataset.k]=v;dress();if(g.dataset.k==='sound'){session();if(v){noise('bell');wake()}}if(g.dataset.k==='buzz'&&v)buzz('bell');if(['hello','mix'].includes(g.dataset.k))hello();if(g.dataset.k==='tone')noise('key');if(g.dataset.k==='bg'){wake();weather()}if(['idea','remind'].includes(g.dataset.k))list()}})));
 const dots=(id,arr,fn,kind)=>$(id).append(...arr.map(([n,c],i)=>{const b=el('button',{className:'dot',title:n,onclick:()=>fn(i)});b.style.background=c;b.setAttribute('aria-label',n+' '+kind);return b}));
 dots('papers',PAPERS,i=>{opt.paper=i;dress()},'paper');dots('inks',INKS,i=>{cur.ink=opt.ink=i;ls.set('tw-options',opt);ribbon();if(pages.has(cur.id))edited()},'ribbon');
 for(const k of['dark','size','margin','warm','glow','beam']){const r=$('r-'+k);r.value=opt[k];r.oninput=()=>{opt[k]=+r.value;if(['warm','glow','beam'].includes(k))opt.night=true;dress()}}
@@ -408,9 +438,9 @@ let helloN=0,helloWas='';
 async function hello(){
   const n=++helloN,box=$('hi'),pod=$('hipod'),car=$('hcar'),mid=()=>{car.classList.add('ret');car.style.transform='none'};box.hidden=!opt.hello;
   if(!opt.hello){box.replaceChildren();mid();return}
-  let say;do say=Math.random()<.15?byTime():WARM[Math.floor(Math.random()*WARM.length)];while(say===helloWas);helloWas=say;box.setAttribute('aria-label',say+' Tap for another message.');
+  const pool=opt.mix==='mine'&&mine.length?mine:[...WARM,...mine,...mine];let say;do say=pool!==mine&&Math.random()<.12?byTime():pool[Math.floor(Math.random()*pool.length)];while(say===helloWas&&pool.length>1);helloWas=say;box.setAttribute('aria-label',say+' Tap for another message.');
   const probe=el('span',{textContent:'0'.repeat(20)});probe.style.cssText='position:absolute;visibility:hidden';box.replaceChildren(probe);const cw=probe.getBoundingClientRect().width/20||12,fit=Math.max(8,Math.floor((box.clientWidth-44)/cw)),lines=[''];
-  for(const w of say.split(' ')){const l=lines[lines.length-1];if(l&&(l+' '+w).length>fit)lines.push(w);else lines[lines.length-1]=l?l+' '+w:w}
+  for(const w of say.split(' ').flatMap(w=>w.length>fit?w.match(new RegExp('.{1,'+fit+'}','gsu')):w)){const l=lines[lines.length-1];if(l&&(l+' '+w).length>fit)lines.push(w);else lines[lines.length-1]=l?l+' '+w:w}
   box.style.minHeight=Math.max(104,lines.length*28+28)+'px';
   const at=c=>{car.style.transform=`translateX(${Math.round(box.clientWidth/2-22-c*cw)}px)`},wait=t=>new Promise(r=>setTimeout(r,t));
   if(calm.matches){box.replaceChildren(...lines.map(t=>el('span',{textContent:t})));mid();return}
@@ -442,23 +472,27 @@ $('del').onclick=()=>{const e=cur;if(!pages.has(e.id)){fresh();return}e.gone=Dat
 const plain=e=>(e.title?e.title+'\n\n':'')+read(e);
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(plain(cur));toast('Note copied')}catch{pane();T.focus();T.select();toast('Text selected. Press copy on your keyboard.')}};
 let dl=null;$('save').hidden=true;
-async function file(name,data){try{await dl.save({filename:name,data})}catch(e){console.warn(e);toast('The file was not saved')}}
+async function file(name,data){try{return await dl.save([new File([data],name,{type:name.endsWith('.json')?'application/json':'text/plain'})])}catch(e){console.warn(e);toast('The file was not saved');return false}}
 $('save').onclick=()=>file((cur.title.replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'note '+iso(new Date(cur.updated)))+'.txt',plain(cur));
-$('all').onclick=()=>file('typewriter notes.txt',[...pages.values()].filter(e=>!e.gone).sort((a,b)=>a.updated-b.updated).map(plain).join('\n\n----------\n\n'));
-dl={async save({filename,data}){const f=new File([data],filename,{type:filename.endsWith('.json')?'application/json':'text/plain'});
-  if(touchy.matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e.name!=='AbortError')throw e}return}
-  const a=el('a',{href:URL.createObjectURL(f),download:filename});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000)}};$('save').hidden=false;
-$('backup').onclick=()=>file('typewriter notes backup '+iso()+'.json',JSON.stringify({app:'typewriter-notes',v:1,notes:[...pages.values()].map(strip)}));
+$('all').onclick=()=>file('typewriter notes.txt',[...pages.values()].filter(e=>!e.gone&&!e.secret).sort((a,b)=>a.updated-b.updated).map(plain).join('\n\n----------\n\n'));
+dl={async save(files){
+  if(touchy.matches&&navigator.canShare?.({files})){try{await navigator.share({files});return true}catch(e){if(e.name!=='AbortError')throw e;return false}}
+  for(const f of files){const a=el('a',{href:URL.createObjectURL(f),download:f.name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000);if(files.length>1)await new Promise(r=>setTimeout(r,250))}return true}};$('save').hidden=false;
 $('restore').onclick=()=>$('bfile').click();
-$('bfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let n=0;
+$('bfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let n=0,pics=0,bad=false;await jobs;
   try{const d=JSON.parse(await f.text());if(d.app!=='typewriter-notes'||!Array.isArray(d.notes))throw 0;
-    for(const x of d.notes){if(!x||typeof x.id!=='string'||!/^[\w-]{1,60}$/.test(x.id)||typeof x.text!=='string')continue;const up=+x.updated||Date.now(),was=pages.get(x.id);if(was&&was.updated>=up)continue;
-      const note={id:x.id,kind:'note',title:String(x.title||'').slice(0,300),text:x.text.replace(/\r\n?/g,'\n'),x:/^[\d,-]*$/.test(x.x)?x.x:'',gone:+x.gone||0,folder:String(x.folder||'').slice(0,30),flower:FLOWERS[x.flower]?x.flower:'',date:/^\d{4}-\d\d-\d\d$/.test(x.date)?x.date:iso(),ink:INKS[x.ink]?x.ink:0,pin:!!x.pin,created:+x.created||up,updated:up};
+    for(const x of d.notes){if(!x||typeof x.id!=='string'||!/^[\w-]{1,60}$/.test(x.id)||typeof x.text!=='string'||x.secret&&!okSec(x.sec))continue;const up=+x.updated||Date.now(),was=pages.get(x.id);if(was&&was.updated>=up)continue;
+      const note={id:x.id,kind:'note',title:String(x.title||'').slice(0,300),text:x.text.replace(/\r\n?/g,'\n'),x:/^[\d,-]*$/.test(x.x)?x.x:'',r:/^[\d,-]*$/.test(x.r)?x.r:'',photos:(Array.isArray(x.photos)?x.photos:[]).filter(p=>p&&/^[\w-]{1,60}$/.test(p.id)&&p.r>0&&p.r<20).slice(0,8).map(p=>({id:p.id,r:+p.r})),...(x.secret?{secret:true,sec:okSec(x.sec)}:{}),gone:+x.gone||0,folder:String(x.folder||'').slice(0,30),flower:FLOWERS[x.flower]?x.flower:'',date:/^\d{4}-\d\d-\d\d$/.test(x.date)?x.date:iso(),ink:INKS[x.ink]?x.ink:0,pin:!!x.pin,created:+x.created||up,updated:up};
       pages.set(note.id,note);dirty[note.id]={...strip(note),uid};n++}
-    storeOK=ls.set('tw-unsaved',dirty);clearTimeout(timer);timer=setTimeout(flush,300);if(pages.has(cur.id)&&pages.get(cur.id)!==cur){cur=pages.get(cur.id);show()}list();toast(n?n+(n===1?' note added':' notes added'):'You already have these notes')}
+    for(const p of Array.isArray(d.photos)?d.photos:[]){if(!p||!/^[\w-]{1,60}$/.test(p.id)||!used().has(p.id))continue;const row=JPG.test(p.d)?{id:p.id,d:p.d}:okSec(p.sec)?{id:p.id,sec:okSec(p.sec)}:null;if(row)try{if(!await px('readonly',s=>s.get(p.id))){await px('readwrite',s=>s.put(row));pics++}}catch{bad=true}}
+    for(const m of Array.isArray(d.messages)?d.messages:[])if(typeof m==='string'&&m.trim()&&!mine.includes(m)&&mine.length<60)mine.push(m.slice(0,60));ls.set('tw-mine',mine);myList();
+    storeOK=ls.set('tw-unsaved',dirty);await settle();$('shots').dataset.k='';photos();list();toast(bad?'Some photos did not fit on this device':n?n+(n===1?' note added':' notes added'):pics?'Photos added':'You already have these notes')}
   catch{toast('That is not a backup from this app')}};
 /* another tab of the app changed the notes */
-addEventListener('storage',e=>{if(e.key!=='tw-unsaved'||!e.newValue)return;dirty=ls.get('tw-unsaved',{});pages=new Map(Object.values(dirty).filter(d=>!d.del).map(d=>[d.id,d]));const now=pages.get(cur.id);if(now&&now.updated!==cur.updated){cur=now;show(false)}list()});
+const used=()=>new Set([...pages.values()].flatMap(e=>(e.photos||[]).map(p=>p.id)));
+/* after notes were swapped for newer copies: open what we have the key for, and never leave a locked note on the page */
+async function settle(){for(const e of hidden())if(!e.open&&codes.has(e.sec?.s))try{await reveal(e)}catch{}const now=pages.get(cur.id);if(now&&now!==cur){if(shutOut(now))open(latest()||make(),false);else{cur=now;show(false)}}}
+addEventListener('storage',async e=>{if(e.key==='tw-vault'){vault=ls.get('tw-vault',null);return}if(e.key!=='tw-unsaved'||!e.newValue)return;await jobs;dirty=ls.get('tw-unsaved',{});const was=pages;pages=new Map(Object.values(dirty).filter(d=>!d.del).map(d=>{const o=was.get(d.id);return[d.id,o&&o.updated===d.updated?o:{...d}]}));await settle();list()});
 navigator.storage?.persist?.().catch(()=>{});
 const alone=matchMedia('(display-mode:standalone)').matches||navigator.standalone;let ask;
 const showInstall=t=>{if(alone||ls.get('tw-noinstall',false))return;$('howto').textContent=t;$('install').hidden=false};
@@ -466,6 +500,181 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacInte
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;showInstall('');$('howto').replaceChildren(el('button',{textContent:'Install as an app',onclick:async()=>{ask.prompt();$('install').hidden=true}}))});
 $('noinstall').onclick=()=>{$('install').hidden=true;ls.set('tw-noinstall',true)};
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* ==== photos: kept in the browser's bigger store, notes only list their ids ==== */
+const idb=new Promise((ok,no)=>{const r=indexedDB.open('typewriter-notes',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});idb.catch(()=>{});
+const px=(mode,fn)=>idb.then(d=>new Promise((ok,no)=>{const t=d.transaction('photos',mode),q=fn(t.objectStore('photos'));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)}));
+const seen=new Map(),JPG=/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/,B64=/^[A-Za-z0-9+/=]+$/;
+async function photo(id){if(seen.has(id))return seen.get(id);const r=await px('readonly',s=>s.get(id));if(!r)return'';const d=r.sec?await unwrap(r.sec):r.d;if(!JPG.test(d))return'';seen.set(id,d);return d}
+async function keep(id,d,secret){await px('readwrite',putRow(secret?{id,sec:await wrap(d)}:{id,d}));seen.set(id,d)}
+function putRow(row){return s=>s.put(row)}
+function photos(){
+  const box=$('shots'),e=cur,key=(e.photos||[]).map(p=>p.id).join();if(box.dataset.k===e.id+key)return;box.dataset.k=e.id+key;
+  box.replaceChildren(...(e.photos||[]).map((p,i)=>{const im=el('img',{alt:'Photo '+(i+1)+' in this note'}),b=el('button',{className:'shot',onclick:()=>look(p)},im);im.style.aspectRatio='1/'+p.r;b.setAttribute('aria-label','Open photo '+(i+1));
+    photo(p.id).then(d=>{if(d)im.src=d;else b.classList.add('lost')}).catch(()=>b.classList.add('lost'));return b}))}
+function look(p){const d=$('dphoto'),rm=$('prm');photo(p.id).then(s=>$('pbig').src=s).catch(()=>{});rm.textContent='Remove photo';rm.sure=0;
+  rm.onclick=()=>{if(!rm.sure){rm.sure=1;rm.textContent='Tap again to remove';return}d.close();cur.photos=cur.photos.filter(q=>q.id!==p.id);edited();photos();place(2);seen.delete(p.id);px('readwrite',s=>s.delete(p.id)).catch(()=>{})};d.showModal()}
+const picture=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+$('addpic').onclick=()=>$('pfile').click();
+$('pfile').onchange=async ev=>{const f=[...ev.target.files];ev.target.value='';const e=cur;let n=0;
+  for(const one of f){if((e.photos||[]).length>=8){toast('A note can hold 8 photos');break}
+    const u=URL.createObjectURL(one);
+    try{const im=await picture(u),k=Math.min(1,1100/Math.max(im.naturalWidth,im.naturalHeight)),c=el('canvas',{width:Math.max(1,Math.round(im.naturalWidth*k)),height:Math.max(1,Math.round(im.naturalHeight*k))}),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+      const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);await keep(id,c.toDataURL('image/jpeg',.82),e.secret);
+      if(e.secret&&!e.open){px('readwrite',s=>s.delete(id)).catch(()=>{});break}
+      e.photos=[...(e.photos||[]),{id,r:+(c.height/c.width).toFixed(3)}];n++}
+    catch(err){console.warn(err);toast('That photo could not be added')}finally{URL.revokeObjectURL(u)}}
+  if(n){if(!pages.has(e.id))pages.set(e.id,e);touch(e);list();if(cur===e){photos();place(2)}toast(n===1?'Photo taped in':n+' photos taped in')}};
+const dropPhotos=e=>{for(const p of e.photos||[]){seen.delete(p.id);px('readwrite',s=>s.delete(p.id)).catch(()=>{})}};
+
+/* ==== secret notes: scrambled with a key made from the passcode ==== */
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)},un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),rand=n=>crypto.getRandomValues(new Uint8Array(n));
+let vault=ls.get('tw-vault',null),jobs=Promise.resolve();const codes=new Map();
+async function derive(code,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:un64(salt),iterations:200000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function wrap(text,s=vault.s){const i=rand(12),d=await crypto.subtle.encrypt({name:'AES-GCM',iv:i},codes.get(s),new TextEncoder().encode(text));return{s,i:b64(i),d:b64(new Uint8Array(d))}}
+async function unwrap(o,key=codes.get(o.s)){return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(o.i)},key,un64(o.d)))}
+const okSec=o=>o&&[o.s,o.i,o.d].every(v=>typeof v==='string'&&B64.test(v))?{s:o.s,i:o.i,d:o.d}:null;
+const inside=e=>JSON.stringify({title:e.title,text:e.text,x:e.x||'',r:e.r||'',folder:folderOf(e),flower:e.flower||''});
+const hidden=()=>[...pages.values()].filter(e=>e.secret);
+/* each save of an open secret note is scrambled first, in order */
+function seal(e){const body=inside(e);jobs=jobs.then(async()=>{const sec=await wrap(body);if(pages.get(e.id)!==e||!e.secret)return;e.sec=sec;write(e)}).catch(err=>{console.error(err);storeOK=false;state()})}
+async function reveal(e){const o=JSON.parse(await unwrap(e.sec));Object.assign(e,{title:String(o.title||''),text:String(o.text||''),x:String(o.x||''),r:String(o.r||''),folder:String(o.folder||''),flower:FLOWERS[o.flower]?o.flower:'',open:true})}
+async function unlock(code){
+  const sets=new Map();if(vault)sets.set(vault.s,vault.t);for(const e of hidden())if(e.sec&&!sets.has(e.sec.s))sets.set(e.sec.s,e.sec);let good=0;
+  for(const[s,t]of sets)if(!codes.has(s))try{const k=await derive(code,s);await unwrap(t,k);codes.set(s,k);good++}catch{}
+  if(!good)return false;
+  if(!vault){const s=codes.keys().next().value;vault={s,t:await wrap('ok',s)};ls.set('tw-vault',vault)}
+  for(const e of hidden())if(!e.open&&codes.has(e.sec?.s))try{await reveal(e)}catch(err){console.warn(err)}
+  list();return true}
+async function lock(quiet){
+  await jobs;const was=cur?.secret;for(const e of hidden())if(e.open){Object.assign(e,{title:'',text:'',x:'',r:'',folder:'',flower:'',open:false});for(const p of e.photos||[])seen.delete(p.id)}
+  codes.clear();for(const d of document.querySelectorAll('dialog[open]'))d.close();$('pbig').removeAttribute('src');
+  if(was)open(latest()||make(),false);else list();if(!quiet)toast('Secret notes locked')}
+const gate=()=>!codes.size||hidden().some(e=>!e.open);
+let after=null;
+function askCode(then,make){after=then;const d=$('dcode');d.dataset.make=make?1:'';$('ctitle').textContent=make?'Make a passcode':'Secret notes';$('chelp').textContent=make?'Pick at least 4 letters or numbers. Nobody can get your secret notes back if you forget it, so write it down somewhere safe.':'Type your passcode to open them.';
+  $('c1').value=$('c2').value=$('cbad').textContent='';$('c2').hidden=!make;$('cgo').textContent=make?'Save passcode':'Unlock';d.showModal();$('c1').focus()}
+$('cform').onsubmit=async ev=>{ev.preventDefault();const a=$('c1').value,go=$('cgo'),bad=t=>$('cbad').textContent=t;if(go.disabled)return;
+  if($('dcode').dataset.make){if(a.length<4)return bad('Make it at least 4 long.');if(a!==$('c2').value)return bad('Those two do not match.')}
+  go.disabled=true;try{
+    if($('dcode').dataset.make){const s=b64(rand(16));codes.set(s,await derive(a,s));vault={s,t:await wrap('ok',s)};if(!ls.set('tw-vault',vault))throw 0}
+    else if(!await unlock(a)){bad('That is not the passcode. Try again.');$('c1').select();return}
+    $('dcode').close();const f=after;after=null;f?.()}
+  catch(err){console.warn(err);bad('That did not work. Try again.')}finally{go.disabled=false}};
+$('secret').onclick=()=>{const e=cur;if(!e.text&&!e.title&&!(e.photos||[]).length){toast('Type something first');return}
+  if(e.secret){unhide(e);return}
+  const go=()=>hide(e);if(codes.has(vault?.s))go();else askCode(go,!vault&&!hidden().length)};
+async function hide(e){try{for(const p of e.photos||[])await keep(p.id,await photo(p.id),true);if(!pages.has(e.id))pages.set(e.id,e);e.secret=true;e.open=true;touch(e);await jobs;extras();list();toast('This note is secret now')}catch(err){console.warn(err);toast('That did not work. Nothing changed.')}}
+async function unhide(e){try{await jobs;for(const p of e.photos||[])await keep(p.id,await photo(p.id),false);e.secret=false;delete e.sec;delete e.open;touch(e);spare();extras();list();toast('Not secret any more')}catch(err){console.warn(err);toast('That did not work. Nothing changed.')}}
+/* no secret notes left: forget the passcode, so the next one can be new */
+function spare(){if(!hidden().length){vault=null;codes.clear();try{localStorage.removeItem('tw-vault')}catch{}}}
+$('locknow').onclick=()=>lock();
+let left=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)left=Date.now();else if(codes.size&&Date.now()-left>60000)lock()});
+
+/* ==== red and black ribbon ==== */
+let red=false;
+function dye(on){red=on;$('two').setAttribute('aria-pressed',on);document.body.classList.toggle('redon',on)}
+$('two').onpointerdown=e=>e.preventDefault();
+$('two').onclick=()=>{const a=T.selectionStart,b=T.selectionEnd;if(document.activeElement===T&&b>a){const all=[...mask.slice(a,b)].every((c,i)=>c&2||cur.text[a+i]==='\n');mask=mask.slice(0,a)+[...mask.slice(a,b)].map((c,i)=>cur.text[a+i]==='\n'?'0':all?c&1:c|2).join('')+mask.slice(b);T.setSelectionRange(b,b);commit()}else dye(!red);noise('space')};
+
+/* ==== your own messages ==== */
+let mine=ls.get('tw-mine',[]);if(!Array.isArray(mine))mine=[];mine=mine.filter(t=>typeof t==='string').slice(0,60);
+function myList(){$('mine').replaceChildren(...mine.map((t,i)=>{const b=el('button',{className:'btn',textContent:'Remove',onclick:()=>{mine.splice(i,1);ls.set('tw-mine',mine);myList()}});b.setAttribute('aria-label','Remove '+t);return el('li',{},el('span',{textContent:t}),b)}))}
+$('mform').onsubmit=e=>{e.preventDefault();const t=$('mnew').value.trim().replace(/\s+/g,' ');if(!t)return;if(mine.length>=60){toast('That is the most it can hold');return}mine.push(t);if(!ls.set('tw-mine',mine))toast('Not saved: phone storage is full');$('mnew').value='';myList();opt.hello=true;dress()};
+myList();
+
+/* ==== an idea a day ==== */
+const IDEAS=['What made you laugh this week?','Describe your perfect rainy day.','Write a letter to yourself in ten years.','Your pet can talk. What does it say first?','What does your favourite song feel like?','Invent a holiday. What do people eat?','A door appears in your wall. Where does it go?','Three tiny things that were good today.','Describe a place using only sounds.','You find a letter from 1926. What does it say?','What is something you are getting better at?','Write a recipe for a good friendship.','The last train of the night has one passenger.','What would you put in a time capsule?','Describe someone you love without naming them.','The typewriter starts typing by itself.','What colour is today, and why?','Write about a smell that brings back a memory.','You run a shop that sells one odd thing.','What do you wish people asked you about?','A lighthouse keeper sees a light that is not theirs.','List ten things that feel like home.','Write a thank you note to something, not someone.','What would you do with one extra hour a day?','Tell the story of a scar, a stain or a scratch.','A detective loses their hat. Then the clues begin.','What did you believe when you were little?','Describe your room like a museum guide.','Your umbrella takes you somewhere. Go.','What are you looking forward to?','Write the first page of a book you would read.','A robot learns to cook. How does it go?','What would your younger self think of you?','Make up a word and explain it.','The best meal you ever had.','Someone left a map in a library book.'];
+let turn=0;const today=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+function idea(){$('idea').hidden=!opt.idea;$('itext').textContent=IDEAS[(today()*7+turn)%IDEAS.length]}
+$('inext').onclick=()=>{turn++;idea()};
+$('iwrite').onclick=()=>{const t=$('itext').textContent;fresh();cur.title=t;$('title').value=t;edited()};
+
+/* ==== backups: files, and a nudge when one is due ==== */
+let safe=ls.get('tw-backup',{t:0,snooze:0});
+function nudge(){const all=[...pages.values()].filter(e=>!e.gone),since=safe.t||Math.min(...all.map(e=>e.created||Date.now())),days=(Date.now()-since)/864e5;
+  $('due').hidden=!(opt.remind&&all.length>=(safe.t?1:3)&&days>=(safe.t?14:3)&&all.some(e=>e.updated>safe.t)&&Date.now()>(safe.snooze||0));
+  $('duetext').textContent=safe.t?'It has been '+Math.floor(days)+' days since your last backup.':'Your notes live only on this device. Keep a spare copy?';
+  $('lastback').textContent=safe.t?'Last backup: '+new Date(safe.t).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'}):'You have not saved a backup yet.'}
+async function backup(){
+  await jobs;const at=Date.now(),notes=[...pages.values()].map(strip),pics=[];let lost=0;
+  for(const n of notes)for(const p of n.photos||[])try{const r=await px('readonly',s=>s.get(p.id));if(r)pics.push(r);else lost++}catch{lost++}
+  if(await file('typewriter notes backup '+iso()+'.json',JSON.stringify({app:'typewriter-notes',v:2,notes,photos:pics,messages:mine}))){safe={t:at,snooze:0};ls.set('tw-backup',safe);nudge();toast(lost?'Backup saved, but '+lost+' photos were missing':'Backup saved')}}
+$('backup').onclick=$('duego').onclick=()=>backup();
+$('duelater').onclick=()=>{safe.snooze=Date.now()+3*864e5;ls.set('tw-backup',safe);nudge()};
+
+/* ==== rain and fire ==== */
+let bg=null;
+function weather(){
+  if(bg&&(bg.k!==opt.bg||bg.ac!==ac||document.hidden)){clearTimeout(bg.t);try{bg.s.stop()}catch{}bg.g.disconnect();bg=null}
+  if(bg){bg.g.gain.value=opt.bgvol/100;return}
+  if(!opt.bg||opt.bg==='none'||ac?.state!=='running'||document.hidden)return;
+  const n=ac.sampleRate*5,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0),rain=opt.bg==='rain';let v=0;
+  for(let i=0;i<n;i++){const w=Math.random()*2-1;v=(v+.02*w)/1.02;d[i]=rain?w*.16+v*1.2:v*2.6}
+  const fade=Math.floor(ac.sampleRate*.05);for(let i=0;i<fade;i++){const k=i/fade;d[n-fade+i]=d[n-fade+i]*(1-k)+d[i]*k}
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;s.loop=true;s.loopStart=.05;f.type='lowpass';f.frequency.value=rain?5200:420;g.gain.value=opt.bgvol/100;s.connect(f).connect(g).connect(ac.destination);s.start();
+  bg={k:opt.bg,ac,s,g,t:0};const me=bg;
+  const tick=()=>{if(bg!==me)return;try{const m=Math.ceil(ac.sampleRate*(rain?.03:.02+Math.random()*.04)),q=ac.createBuffer(1,m,ac.sampleRate),z=q.getChannelData(0);for(let i=0;i<m;i++)z[i]=(Math.random()*2-1)*(1-i/m)**6;const o=ac.createBufferSource(),h=ac.createBiquadFilter(),a=ac.createGain();o.buffer=q;h.type='bandpass';h.frequency.value=rain?1500+Math.random()*2500:900+Math.random()*2200;h.Q.value=rain?6:1.5;a.gain.value=rain?.25+Math.random()*.3:.3+Math.random()*.9;o.connect(h).connect(a).connect(g);o.start()}catch{}
+    me.t=setTimeout(tick,rain?40+Math.random()*160:Math.random()<.3?40+Math.random()*90:250+Math.random()*900)};tick()}
+$('r-bgvol').value=opt.bgvol;$('r-bgvol').oninput=e=>{opt.bgvol=+e.target.value;ls.set('tw-options',opt);weather()};
+document.addEventListener('visibilitychange',()=>{weather();if(document.hidden)ac?.suspend().catch(()=>{})});
+
+/* ==== drawing a note as a picture ==== */
+const split=typeof Intl.Segmenter==='function'?t=>[...new Intl.Segmenter().segment(t)].map(g=>[g.segment,g.index]):t=>{let i=0;return Array.from(t,c=>{const r=[c,i];i+=c.length;return r})};
+function wrapText(x,text,width){
+  const wide=new Map(),w=c=>{if(!wide.has(c))wide.set(c,x.measureText(c).width);return wide.get(c)},out=[];let line=[],at=0,sp=-1;
+  for(const[c,i]of split(text)){const cw=w(c);if(at+cw>width&&c!==' '&&line.length){const rest=sp>=0?line.splice(sp+1):[],x0=rest.length?rest[0].x:at;out.push(line);line=rest.map(g=>({...g,x:g.x-x0}));at-=x0;sp=-1}
+    line.push({c,x:at,i,w:cw});if(c===' ')sp=line.length-1;at+=cw}
+  out.push(line);return out}
+async function sheets(e){
+  const W=1080,M=110,FS=38,LH=62,face=`"${opt.face}","Courier New",monospace`,ink=INKS[e.ink]?INKS[e.ink][1]:INKS[0][1],alt=e.ink===2?INKS[0][1]:INKS[2][1];
+  await Promise.all([FS+'px '+face,'54px "Special Elite"','28px "Courier Prime"'].map(f=>document.fonts.load(f).catch(()=>{})));
+  const x=el('canvas').getContext('2d'),ops=[],m=unpack(e);
+  x.font='28px "Courier Prime"';ops.push({h:70,d:(c,y)=>{c.font='28px "Courier Prime",monospace';c.fillStyle='#6a5a4c';c.textAlign='right';c.fillText(nice(e.date),W-M,y+28);c.textAlign='left'}});
+  if(e.title){x.font='54px "Special Elite"';for(const l of wrapText(x,e.title,W-2*M))ops.push({h:74,d:(c,y)=>{c.font='54px "Special Elite",monospace';c.fillStyle='#2a2320';c.fillText(l.map(g=>g.c).join(''),M,y+52)}});ops.push({h:24,d(){}})}
+  const pics=[];for(const p of e.photos||[])try{const s=await photo(p.id);if(s)pics.push([await picture(s),p.r])}catch{}
+  for(let i=0;i<pics.length;i+=2){const row=pics.slice(i,i+2),w=row.length>1?400:560,h=Math.max(...row.map(p=>w*p[1]));ops.push({h:h+100,d:(c,y)=>row.forEach(([im,r],j)=>{c.save();c.translate(row.length>1?M+w/2+10+j*(W-2*M-w-20):W/2,y+30+h/2);c.rotate((j?1:-1)*.025);c.shadowColor='#0005';c.shadowBlur=18;c.shadowOffsetY=6;c.fillStyle='#fffdf6';c.fillRect(-w/2-16,-w*r/2-16,w+32,w*r+32);c.shadowColor='transparent';c.drawImage(im,-w/2,-w*r/2,w,w*r);c.fillStyle='#e8d59acc';c.fillRect(-70,-w*r/2-36,140,40);c.restore()})})}
+  x.font=FS+'px '+face;let off=0;
+  for(const t of e.text.split('\n')){const base=off,done=/^\[x\] /.test(t);for(const l of wrapText(x,t,W-2*M))ops.push({h:LH,d:(c,y)=>{c.font=FS+'px '+face;for(const g of l){if(g.c===' ')continue;const k=+m[base+g.i]||0,j=(g.c.charCodeAt(0)*31+(base+g.i)*13)%5;c.fillStyle=k&2?alt:ink;c.globalAlpha=(done?.5:1)*(opt.wear==='clean'?1:[1,.9,.8,.94,.86][j]);const dy=opt.wear==='clean'?0:[0,0,1,-1,.5][j];c.fillText(g.c,M+g.x,y+44+dy);if(k&1){c.fillText('x',M+g.x+(g.w-c.measureText('x').width)/2,y+44)}}c.globalAlpha=1}});off+=t.length+1}
+  const out=[];let set=[],y=M;const flush=()=>{const H=Math.round(Math.max(y+M,out.length?700:1400)),c=el('canvas',{width:W,height:H}),q=c.getContext('2d');q.fillStyle=(PAPERS[opt.paper]||PAPERS[0])[1];q.fillRect(0,0,W,H);const g=q.createRadialGradient(W/2,H/2,Math.min(W,H)*.45,W/2,H/2,Math.hypot(W,H)*.6);g.addColorStop(0,'#9a6a2a00');g.addColorStop(1,'#9a6a2a30');q.fillStyle=g;q.fillRect(0,0,W,H);for(const[o,at]of set)o.d(q,at);out.push(c);set=[];y=M};
+  for(const o of ops){if(y+o.h>4200&&set.length)flush();set.push([o,y]);y+=o.h}flush();return out}
+const blob=(c,name)=>new Promise((ok,no)=>c.toBlob(b=>b?ok(new File([b],name,{type:'image/jpeg'})):no(new Error('picture')),'image/jpeg',.92));
+const fname=e=>(e.title.replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'note').slice(0,60);
+let ready2=[],urls=[];
+function preview(files,label){for(const u of urls)URL.revokeObjectURL(u);urls=files.map(f=>URL.createObjectURL(f));ready2=files;$('pics').replaceChildren(...urls.map((u,i)=>el('img',{src:u,alt:label+' '+(i+1)})));$('psend').disabled=!files.length}
+const nothing=()=>!cur.text.trim()&&!cur.title.trim()&&!(cur.photos||[]).length&&(toast('Type something first'),true);
+$('aspic').onclick=async()=>{if(nothing())return;const e=cur,d=$('dpic');preview([],'');$('ptitle').textContent='Your page';$('lform').hidden=$('stage').hidden=true;$('pwait').hidden=false;$('psend').hidden=false;d.showModal();
+  try{const cs=await sheets(e),fs=[];for(const[i,c]of cs.entries())fs.push(await blob(c,fname(e)+(cs.length>1?' '+(i+1):'')+'.jpg'));if(d.open)preview(fs,'Page')}catch(err){console.warn(err);d.close();toast('The picture did not work. Try again.')}$('pwait').hidden=true};
+$('psend').onclick=async()=>{try{if(await dl.save(ready2))toast(touchy.matches?'All done':'Picture saved')}catch(err){console.warn(err);toast('That did not send. Try again.')}};
+$('dpic').addEventListener('close',()=>{preview([],'');clearTimeout(foldT)});
+for(const b of document.querySelectorAll('[data-shut]'))b.onclick=()=>b.closest('dialog').close();
+
+/* ==== letters ==== */
+const WAX={red:'#9c211b',green:'#2f5f43',blue:'#2b4a78',gold:'#b0842c'};let ltr={stamp:'Red',wax:'red'},foldT;
+function wax(x,cx,cy,r,col,ch){x.save();x.translate(cx,cy);x.shadowColor='#0007';x.shadowBlur=r*.2;x.shadowOffsetY=r*.08;x.fillStyle=col;x.beginPath();for(let i=0;i<=40;i++){const a=i/40*Math.PI*2,q=r*(1+.05*Math.sin(a*3+1)+.045*Math.sin(a*5+2));x.lineTo(Math.cos(a)*q,Math.sin(a)*q)}x.fill();x.shadowColor='transparent';
+  x.strokeStyle='#0004';x.lineWidth=r*.07;x.beginPath();x.arc(0,0,r*.72,0,7);x.stroke();x.strokeStyle='#fff5';x.lineWidth=r*.04;x.beginPath();x.arc(0,r*.03,r*.72,0,7);x.stroke();
+  x.font=r*.95+'px Yesteryear,cursive';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff6';x.fillText(ch,r*.02,r*.1);x.fillStyle='#0008';x.fillText(ch,0,r*.06);x.restore()}
+const initial=s=>(split(s.trim())[0]?.[0]||'♥').toUpperCase();
+async function envelope(to,from){
+  await Promise.all(['60px "Special Elite"','60px Yesteryear','24px "Courier Prime"'].map(f=>document.fonts.load(f).catch(()=>{})));
+  const st=await picture('data:image/svg+xml,'+encodeURIComponent(flower(ltr.stamp).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" ')));
+  const c=el('canvas',{width:1200,height:1640}),x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,1640);g.addColorStop(0,'#6d4730');g.addColorStop(1,'#4a2f20');x.fillStyle=g;x.fillRect(0,0,1200,1640);x.fillStyle='#1d0f0755';for(const v of[240,480,720,960])x.fillRect(v,0,3,1640);
+  const W=1080,H=700,base=y=>{x.save();x.translate(60,y);x.shadowColor='#000a';x.shadowBlur=30;x.shadowOffsetY=12;x.fillStyle='#efe0bd';x.fillRect(0,0,W,H);x.shadowColor='transparent'},fit=(t,size,max,f)=>{do x.font=size+'px '+f;while(x.measureText(t).width>max&&(size-=2)>16)};
+  base(70);x.save();x.beginPath();x.rect(0,0,W,H);x.rect(18,18,W-36,H-36);x.clip('evenodd');for(let i=-H,n=0;i<W+H;i+=44,n++){x.fillStyle=['#a8322b','#efe0bd','#2b4a78','#efe0bd'][n%4];x.beginPath();x.moveTo(i,H);x.lineTo(i+44,H);x.lineTo(i+44+H,0);x.lineTo(i+H,0);x.fill()}x.restore();
+  x.fillStyle='#2a2320';if(from){fit('From '+from,32,420,'"Special Elite",monospace');x.fillText('From '+from,56,86)}
+  x.textAlign='center';fit(to||'A friend',78,820,'"Special Elite",monospace');x.fillText(to||'A friend',W/2+20,410);x.strokeStyle='#2a232055';x.lineWidth=2;x.beginPath();x.moveTo(200,440);x.lineTo(W-160,440);x.stroke();x.textAlign='left';
+  x.save();x.translate(W-150,150);x.rotate(.04);x.shadowColor='#0005';x.shadowBlur=6;x.drawImage(st,-130,-130,260,260);x.restore();
+  x.save();x.translate(W-330,160);x.rotate(-.15);x.strokeStyle=x.fillStyle='#2a2320b0';x.lineWidth=4;x.beginPath();x.arc(0,0,76,0,7);x.stroke();x.beginPath();x.arc(0,0,54,0,7);x.stroke();x.textAlign='center';x.font='700 24px "Courier Prime",monospace';const d=new Date();x.fillText(d.toLocaleDateString(undefined,{month:'short',day:'numeric'}).toUpperCase(),0,0);x.fillText(d.getFullYear(),0,26);for(let k=-2;k<3;k++){x.beginPath();for(let i=0;i<=40;i++)x.lineTo(76+i*5,k*22+Math.sin(i*.5)*6);x.stroke()}x.restore();x.restore();
+  base(860);x.strokeStyle='#8a6a3a77';x.lineWidth=3;x.fillStyle='#e4d1a5';x.beginPath();x.moveTo(0,H);x.lineTo(W/2,H*.48);x.lineTo(W,H);x.fill();x.stroke();x.save();x.shadowColor='#0006';x.shadowBlur=14;x.shadowOffsetY=5;x.fillStyle='#ead9b0';x.beginPath();x.moveTo(0,0);x.lineTo(W/2,H*.62);x.lineTo(W,0);x.fill();x.restore();wax(x,W/2,H*.58,92,WAX[ltr.wax],initial(from));x.restore();return c}
+$('lstamp').append(...Object.keys(FLOWERS).map(n=>{const b=el('button',{type:'button',className:'btn',innerHTML:flower(n),onclick:()=>{ltr.stamp=n;picks()}});b.setAttribute('aria-label',FLOWERS[n]+' stamp');b.dataset.v=n;return b}));
+$('lwax').append(...Object.entries(WAX).map(([n,c])=>{const b=el('button',{type:'button',className:'dot',onclick:()=>{ltr.wax=n;picks()}});b.style.background=c;b.setAttribute('aria-label',n+' wax');b.dataset.v=n;return b}));
+function picks(){for(const b of $('lstamp').children)b.setAttribute('aria-pressed',b.dataset.v===ltr.stamp);for(const b of $('lwax').children)b.setAttribute('aria-pressed',b.dataset.v===ltr.wax)}
+$('letter').onclick=()=>{if(nothing())return;const d=$('dpic');preview([],'');$('ptitle').textContent='Send a letter';$('lform').hidden=false;$('stage').hidden=$('pwait').hidden=$('psend').hidden=true;$('lfrom').value=opt.from||'';$('lto').value='';if(cur.flower)ltr.stamp=cur.flower;picks();d.showModal()};
+$('lform').onsubmit=async ev=>{ev.preventDefault();const e=cur,d=$('dpic'),to=$('lto').value.trim(),from=$('lfrom').value.trim(),st=$('stage');opt.from=from;ls.set('tw-options',opt);$('lform').hidden=true;$('pwait').hidden=false;
+  try{const cs=await sheets(e),env=await envelope(to,from),fs=[await blob(env,'letter for '+(to.replace(/[^\p{L}\p{N} _-]/gu,'')||'a friend')+'.jpg')];for(const[i,c]of cs.entries())fs.push(await blob(c,'letter page '+(i+1)+'.jpg'));
+    if(!d.open)return;$('pwait').hidden=true;const w=$('waxed'),q=w.getContext('2d');q.clearRect(0,0,160,160);wax(q,80,80,62,WAX[ltr.wax],initial(from));
+    const u=URL.createObjectURL(fs[1]);st.querySelector('.lt').style.backgroundImage=`url(${u})`;st.classList.remove('go');st.hidden=false;void st.offsetWidth;await new Promise(r=>setTimeout(r,calm.matches?0:500));st.classList.add('go');noise('return');setTimeout(()=>d.open&&noise('space'),calm.matches?0:2100);
+    foldT=setTimeout(()=>{URL.revokeObjectURL(u);if(!d.open)return;st.hidden=true;preview(fs,'Letter picture');$('psend').hidden=false},calm.matches?300:3200)}
+  catch(err){console.warn(err);d.close();toast('The letter did not work. Try again.')}};
 addEventListener('pagehide',()=>flush());$('feed').addEventListener('scroll',()=>{if($('feed').scrollLeft)$('feed').scrollLeft=0;light()},{passive:true});
 let begun=false;function start(d){if(begun)return;begun=true;const e=pages.get(d?.id);const back=e&&!e.gone;open(back?e:latest()||make(),!!back);dress(true);if(!back&&!wide.matches)pane('nav');else if(!back){$('home').setAttribute('aria-pressed',true);hello()}connect();
   const size=new ResizeObserver(()=>{sizes();place(2)});size.observe($('feed'));size.observe($('rig'));document.fonts?.addEventListener('loadingdone',()=>place(0))}
